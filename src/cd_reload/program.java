@@ -1,8 +1,8 @@
-package company_project;
+package cd_reload;
 
 import java.util.*;
 
-public class file20261127 {
+public class program {
     public static void main(String[] args) {
         
     }

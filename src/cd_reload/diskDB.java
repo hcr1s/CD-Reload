@@ -1,4 +1,4 @@
-package company_project;
+package cd_reload;
 
 import java.util.*;
 
@@ -37,6 +37,6 @@ public class diskDB {
     }
     
     public disk updateDisk(ArrayList<disk> list, int id) {
-        
+        return new disk();
     }
 }
