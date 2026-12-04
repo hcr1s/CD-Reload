@@ -4,9 +4,9 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-public class io {
+public class IO {
     private static Disks disks = new Disks();
-    private static ui ui = new ui();
+    private static UI ui = new UI();
     
     public static void loadDisks(String fileName) {
         try (Scanner reader = new Scanner(new File(fileName))) {

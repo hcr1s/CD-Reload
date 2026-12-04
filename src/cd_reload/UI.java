@@ -1,7 +1,7 @@
 package cd_reload;
 import java.util.Scanner;
 
-public class ui {
+public class UI {
     private final Scanner scanner = new Scanner(System.in);
     
     public void title(String text) {

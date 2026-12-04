@@ -8,7 +8,7 @@ public class Disks {
     private boolean is_used;
 
     private static ArrayList<Disks> disks = new ArrayList();
-    private static ui ui = new ui();
+    private static UI ui = new UI();
 
     public int getId() { return id; }
     public int getPrice() { return price; }

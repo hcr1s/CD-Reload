@@ -1,7 +1,7 @@
 package cd_reload;
 
-public class manager {
-    private final ui ui = new ui();
+public class Manager {
+    private final UI ui = new UI();
     private final Disks db = new Disks();
 
     public void run() {

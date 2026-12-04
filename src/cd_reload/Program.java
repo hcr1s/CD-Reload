@@ -1,7 +1,7 @@
 package cd_reload;
 
-public class program {
+public class Program {
     public static void main(String[] args) {
-        new manager().run();
+        new Manager().run();
     }
 }
