@@ -3,9 +3,32 @@ import java.util.Scanner;
 
 public class ui {
     private final Scanner scanner = new Scanner(System.in);
+    
+    public void title(String text) {
+        System.out.println("\n---- " + text + " ----" );
+    }
 
+    public void pause() {
+        askString("Press Enter to continue");
+    } 
+
+    public void clear() {
+        // ansii escape code: clear screen and move curose to the top left
+        System.out.print("\033[H\033[2J"); 
+        System.out.flush();
+    }
+
+    public void error (String text) {
+        System.out.println("Error: " + text);
+    }
+
+    public void info (String text) {
+        System.out.println(text);
+    }
+    
     public int mainMenu() {
-        System.out.println("\n--- Main Menu ---");
+        title("Main Menu");
+        
         System.out.println("1. dataCapture");
         System.out.println("2. Search");
         System.out.println("3. Min");
@@ -17,7 +40,8 @@ public class ui {
     }
 
     public int discActionsMenu() {
-        System.out.println("\n--- Disc operations ---");
+        title("Disc operations");
+        
         System.out.println("1. Update");
         System.out.println("2. Delete");
         System.out.println("3. Back");
@@ -26,7 +50,8 @@ public class ui {
     }
 
     public int updateDiscMenu() {
-        System.out.println("\n--- Disc Update ---");
+        title("Disc Update");
+        
         System.out.println("1. Name");
         System.out.println("2. Price");
         System.out.println("3. Category");
@@ -59,5 +84,29 @@ public class ui {
         }
 
         return 0;
+    }
+    
+    public String askString(String prompt) {
+        System.out.print(prompt + ": ");
+        return scanner.nextLine().trim();
+    }
+
+    public int askInt(String prompt) {
+        while (true) {
+            try {
+                return Integer.parseInt(askString(prompt));
+            } catch (NumberFormatException e) {
+                System.out.println("Enter a whole number.");
+            }
+        }
+    }
+
+    public boolean askYesNo(String prompt) {
+        while (true) {
+            String s = askString(prompt + " (y/n)").toLowerCase();
+            if (s.equals("y")) return true;
+            if (s.equals("n")) return false;
+            System.out.println("Enter y or n.");
+        }
     }
 }
