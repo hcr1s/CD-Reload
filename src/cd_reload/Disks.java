@@ -2,12 +2,12 @@ package cd_reload;
 
 import java.util.*;
 
-public class disk {
+public class Disks {
     private int id, price, year;
     private String name, category;
     private boolean is_used;
 
-    private static ArrayList<disk> disks = new ArrayList<disk>();
+    private static ArrayList<Disks> disks = new ArrayList<Disks>();
     private static ui ui = new ui();
     
     public void setId(int nID) {
@@ -66,7 +66,7 @@ public class disk {
             String category,
             boolean is_used
     ) {
-        disk newDisk = new disk();
+        Disks newDisk = new Disks();
 
         newDisk.setId(id);
         newDisk.setPrice(price);
@@ -78,14 +78,13 @@ public class disk {
         disks.add(newDisk);
     }
 
-    public static disk getDiskById(int id) {
-        for (disk d : disks) {
+    public static Disks getDiskById(int id) {
+        for (Disks d : disks) {
             if (d.getId() == id) {
                 return d;
             }
         }
 
-        ui.clear();
         ui.error("Couldn't find a Disk with this ID.");
         return null;
     }
@@ -98,7 +97,7 @@ public class disk {
             String category,
             boolean is_used
     ) {
-        disk diskToUpdate = getDiskById(id);
+        Disks diskToUpdate = getDiskById(id);
 
         if (diskToUpdate != null) {
             diskToUpdate.setPrice(price);
@@ -110,17 +109,17 @@ public class disk {
     }
 
     public static void deleteDisk(int id) {
-        disk diskToDelete = getDiskById(id);
+        Disks diskToDelete = getDiskById(id);
 
         if (diskToDelete != null) {
             disks.remove(diskToDelete);
         }
     }
 
-    public static ArrayList<disk> getAllDisks() {
-        ArrayList<disk> list = new ArrayList<disk>();
+    public static ArrayList<Disks> getAllDisks() {
+        ArrayList<Disks> list = new ArrayList<Disks>();
 
-        for (disk d : disks) {
+        for (Disks d : disks) {
             list.add(d);
         }
 

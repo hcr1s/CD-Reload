@@ -1,9 +1,9 @@
 package cd_reload;
 
 
-public class manager {
+public class Manager {
     private final ui ui = new ui();
-    private final diskDB db = new diskDB();
+    private final Disks db = new Disks();
 
     public void run() {
         try {
@@ -36,20 +36,18 @@ public class manager {
         int year = ui.askInt("Year");
         boolean used = ui.askYesNo("Used");
 
-        disks.add(db.createDisk(id, price, year, name, category, used));
+        db.createDisk(id, price, year, name, category, used);
     }
 
     private void search() {
         ui.title("Search");
         int id = ui.askInt("ID");
 
-        disk d = db.getDiskById(disks, id);
+        Disks d = db.getDiskById(id);
         if (d == null) {
             ui.error("No disk with ID " + id + ".");
         } else {
             ui.info("Name: " + d.getName());
         }
     }
-
-
 }
