@@ -2,12 +2,12 @@ package cd_reload;
 
 import java.util.*;
 
-public class Disks {
+public class DiskDB {
     private int id, price, year;
     private String name, category;
     private boolean is_used;
 
-    private static ArrayList<Disks> disks = new ArrayList();
+    private static ArrayList<DiskDB> disks = new ArrayList();
     private static UI ui = new UI();
 
     public int getId() { return id; }
@@ -25,7 +25,7 @@ public class Disks {
             String category,
             boolean is_used
     ) {
-        Disks newDisk = new Disks();
+        DiskDB newDisk = new DiskDB();
 
         newDisk.id = id;
         newDisk.price = price;
@@ -37,8 +37,8 @@ public class Disks {
         disks.add(newDisk);
     }
 
-    public static Disks getDiskById(int id) {
-        for (Disks d : disks) {
+    public static DiskDB getDiskById(int id) {
+        for (DiskDB d : disks) {
             if (d.getId() == id) {
                 return d;
             }
@@ -57,7 +57,7 @@ public class Disks {
             String category,
             boolean is_used
     ) {
-        Disks diskToUpdate = getDiskById(id);
+        DiskDB diskToUpdate = getDiskById(id);
 
         if (diskToUpdate != null) {
             diskToUpdate.price = price;
@@ -69,36 +69,36 @@ public class Disks {
     }
 
     public static void deleteDisk(int id) {
-        Disks diskToDelete = getDiskById(id);
+        DiskDB diskToDelete = getDiskById(id);
 
         if (diskToDelete != null) {
             disks.remove(diskToDelete);
         }
     }
 
-    public static ArrayList<Disks> getAllDisks() {
-        ArrayList<Disks> list = new ArrayList();
+    public static ArrayList<DiskDB> getAllDisks() {
+        ArrayList<DiskDB> list = new ArrayList();
 
-        for (Disks d : disks) {
+        for (DiskDB d : disks) {
             list.add(d);
         }
 
         return list;
     }
     
-    public static ArrayList<Disks> getDisksByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
-        ArrayList<Disks> list = new ArrayList();
+    public static ArrayList<DiskDB> getDisksByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
+        ArrayList<DiskDB> list = new ArrayList();
 
         if (disks.size() != 0) {
             int price = disks.get(0).price;
 
-            for (Disks d : disks) {
+            for (DiskDB d : disks) {
                 if (min && d.price < price || !min && d.price > price) {
                     price = d.price;
                 }
             }
 
-            for (Disks d : disks) {
+            for (DiskDB d : disks) {
                 if (d.price == price) {
                     list.add(d);
                 }
@@ -108,5 +108,15 @@ public class Disks {
         }
 
         return list;
+    }
+    
+    public static double getDiskAvaragePrice() {
+        int sum = 0;
+        
+        for (DiskDB d : disks) {
+            sum += d.price;
+        }
+        
+        return (double) sum/disks.size();
     }
 }

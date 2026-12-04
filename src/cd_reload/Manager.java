@@ -2,16 +2,11 @@ package cd_reload;
 
 public class Manager {
     private final UI ui = new UI();
-    private final Disks db = new Disks();
+    private final DiskDB db = new DiskDB();
+    private final IO io = new IO();
 
     public void run() {
-        try {
-            // disks.addAll(io.load("data.csv"));
-        } catch (Exception e) {
-            ui.error("Could not load data: " + e.getMessage());
-            ui.pause();
-        }
-
+        io.loadDisks("Data.txt");
 
         boolean running = true;
         while (running) {
@@ -42,7 +37,7 @@ public class Manager {
         ui.title("Search");
         int id = ui.askInt("ID");
 
-        Disks d = db.getDiskById(id);
+        DiskDB d = db.getDiskById(id);
         if (d == null) {
             ui.error("No disk with ID " + id + ".");
         } else {

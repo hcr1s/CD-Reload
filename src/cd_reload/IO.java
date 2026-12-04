@@ -5,7 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class IO {
-    private static Disks disks = new Disks();
+    private static DiskDB disks = new DiskDB();
     private static UI ui = new UI();
     
     public static void loadDisks(String fileName) {
