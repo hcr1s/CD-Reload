@@ -44,8 +44,6 @@ public class DiskDB {
             }
         }
 
-        ui.clear();
-        ui.error("Couldn't find a Disk with this ID.");
         return null;
     }
 

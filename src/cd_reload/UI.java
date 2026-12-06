@@ -27,6 +27,7 @@ public class UI {
     }
     
     public int mainMenu() {
+        clear();
         title("Main Menu");
         
         System.out.println("1. dataCapture");
@@ -61,6 +62,16 @@ public class UI {
         System.out.println("7. Back");
 
         return readChoice(7);
+    }
+
+    public void showDisk(DiskDB d) {
+        title("Disk " + d.getId());
+        
+        System.out.println("Name: " + d.getName());
+        System.out.println("Category: " + d.getCategory());
+        System.out.println("Price: " + d.getPrice());
+        System.out.println("Year: " + d.getYear());
+        System.out.println("Used: " + (d.getUsedState() ? "yes" : "no"));
     }
 
 
