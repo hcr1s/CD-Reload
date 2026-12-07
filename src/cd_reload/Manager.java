@@ -20,18 +20,12 @@ public class Manager {
                         search();
                         break;
                     case 3:
-                        showExtreme(true);
-                        break;
-                    case 4:
-                        showExtreme(false);
-                        break;
-                    case 5:
-                        average();
-                        break;
-                    case 6:
                         list();
                         break;
-                    case 7:
+                    case 4:
+                        priceStatistics();
+                        break;
+                    case 5:
                         running = false;
                         break;
                     case 0:
@@ -200,6 +194,29 @@ public class Manager {
             ui.info("Total: " + list.size());
         }
         ui.pause();
+    }
+
+    private void priceStatistics() {
+        boolean back = false;
+
+        while (!back) {
+            switch (ui.priceStatisticsMenu()) {
+                case 1:
+                    showExtreme(true);
+                    break;
+                case 2:
+                    showExtreme(false);
+                    break;
+                case 3:
+                    average();
+                    break;
+                case 4:
+                    back = true;
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 
     private void showExtreme(boolean min) {

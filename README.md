@@ -41,11 +41,11 @@ Main menu:
 |--------|--------|
 | 1 | Add a new disk |
 | 2 | Search by ID, then update or delete it |
-| 3 | Show the cheapest disk |
-| 4 | Show the most expensive disk |
-| 5 | Show the average price |
-| 6 | List disks with filters |
-| 7 | Exit |
+| 3 | List disks with filters |
+| 4 | Price statistics (minimum, maximum and average price) |
+| 5 | Exit |
+
+The Price Statistics submenu contains Minimum Price, Maximum Price, Average Price and Back.
 
 ## Build
 

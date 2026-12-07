@@ -25,13 +25,22 @@ public class UI {
         
         System.out.println("1. Data Capture");
         System.out.println("2. Search");
-        System.out.println("3. Minimum Price");
-        System.out.println("4. Maximum Price");
-        System.out.println("5. Average Price");
-        System.out.println("6. List");
-        System.out.println("7. Exit");
+        System.out.println("3. List");
+        System.out.println("4. Price Statistics");
+        System.out.println("5. Exit");
 
-        return readChoice(7);
+        return readChoice(5);
+    }
+
+    public int priceStatisticsMenu() {
+        title("Price Statistics");
+
+        System.out.println("1. Minimum Price");
+        System.out.println("2. Maximum Price");
+        System.out.println("3. Average Price");
+        System.out.println("4. Back");
+
+        return readChoice(4);
     }
 
     public int discActionsMenu() {
