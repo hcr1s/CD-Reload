@@ -1,6 +1,7 @@
 package cd_reload;
 
 import java.util.NoSuchElementException;
+import java.util.ArrayList;
 
 public class Manager {
     private final UI ui = new UI();
@@ -17,7 +18,8 @@ public class Manager {
                     case 3 -> showExtreme(true);
                     case 4 -> showExtreme(false);
                     case 5 -> average();
-                    case 6 -> running = false;
+                    case 6 -> list();
+                    case 7 -> running = false;
                     case 0 -> {}
                     default -> ui.error("Not implemented yet.");
                 }
@@ -117,6 +119,41 @@ public class Manager {
 
         DiskDB.updateDisk(id, price, year, name, category, used);
         return d;
+    }
+
+    private void list() {
+        ui.clear();
+        ArrayList<DiskDB> list;
+
+        int choice = ui.filterDiscMenu();
+        while (choice == 0) {
+            choice = ui.filterDiscMenu();
+        }
+
+        switch (choice) {
+            case 1 -> list = DiskDB.getDisksByName(ui.askString("Name"));
+            case 2 -> {
+                int min = ui.askInt("Minimum price");
+                int max = ui.askInt("Maximum price");
+
+                while (max < min) {
+                    ui.error("Maximum price cannot be lower than minimum price.");
+                    max = ui.askInt("Maximum price");
+                }
+
+                list = DiskDB.getDisksByPriceRange(min, max);
+            }
+            case 3 -> list = DiskDB.getDisksByCategory(ui.askString("Category"));
+            case 4 -> list = DiskDB.getDisksByYear(ui.askInt("Year"));
+            case 5 -> list = DiskDB.getDisksByUsedState(ui.askYesNo("Used"));
+            case 6 -> list = DiskDB.getAllDisks();
+            default -> {
+                return;
+            }
+        }
+
+        ui.showDiskList(list);
+        ui.pause();
     }
 
     private void showExtreme(boolean min) {
