@@ -5,7 +5,6 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class IO {
-    private static DiskDB disks = new DiskDB();
     private static UI ui = new UI();
     
     public static void loadDisks(String fileName) {
@@ -20,7 +19,7 @@ public class IO {
                 boolean is_used = Boolean.parseBoolean(data[4]);
                 int year = Integer.parseInt(data[5]);
 
-                disks.createDisk(id, (int) price, year, name, category, is_used);
+                DiskDB.createDisk(id, (int) price, year, name, category, is_used);
             }
         } catch (FileNotFoundException e) {
             ui.error("File not found: " + fileName);
