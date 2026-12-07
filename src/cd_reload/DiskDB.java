@@ -7,7 +7,7 @@ public class DiskDB {
     private String name, category;
     private boolean is_used;
 
-    private static ArrayList<DiskDB> disks = new ArrayList();
+    private static ArrayList<DiskDB> disks = new ArrayList<>();
     private static UI ui = new UI();
 
     public int getId() { return id; }
@@ -75,19 +75,13 @@ public class DiskDB {
     }
 
     public static ArrayList<DiskDB> getAllDisks() {
-        ArrayList<DiskDB> list = new ArrayList();
-
-        for (DiskDB d : disks) {
-            list.add(d);
-        }
-
-        return list;
+        return new ArrayList<>(disks);
     }
     
     public static ArrayList<DiskDB> getDisksByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
-        ArrayList<DiskDB> list = new ArrayList();
+        ArrayList<DiskDB> list = new ArrayList<>();
 
-        if (disks.size() != 0) {
+        if (!disks.isEmpty()) {
             int price = disks.get(0).price;
 
             for (DiskDB d : disks) {
@@ -108,13 +102,17 @@ public class DiskDB {
         return list;
     }
     
-    public static double getDiskAvaragePrice() {
-        int sum = 0;
+    public static double getAverageDiskPrice() {
+        if (disks.isEmpty()) {
+            return 0.0;
+        }
+
+        long sum = 0;
         
         for (DiskDB d : disks) {
             sum += d.price;
         }
         
-        return (double) sum/disks.size();
+        return (double) sum / disks.size();
     }
 }
