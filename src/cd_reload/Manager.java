@@ -13,15 +13,32 @@ public class Manager {
             boolean running = true;
             while (running) {
                 switch (ui.mainMenu()) {
-                    case 1 -> capture();
-                    case 2 -> search();
-                    case 3 -> showExtreme(true);
-                    case 4 -> showExtreme(false);
-                    case 5 -> average();
-                    case 6 -> list();
-                    case 7 -> running = false;
-                    case 0 -> {}
-                    default -> ui.error("Not implemented yet.");
+                    case 1:
+                        capture();
+                        break;
+                    case 2:
+                        search();
+                        break;
+                    case 3:
+                        showExtreme(true);
+                        break;
+                    case 4:
+                        showExtreme(false);
+                        break;
+                    case 5:
+                        average();
+                        break;
+                    case 6:
+                        list();
+                        break;
+                    case 7:
+                        running = false;
+                        break;
+                    case 0:
+                        break;
+                    default:
+                        ui.error("Not implemented yet.");
+                        break;
                 }
             }
         } catch (NoSuchElementException e) {
@@ -66,17 +83,22 @@ public class Manager {
             ui.showDisk(d);
 
             switch (ui.discActionsMenu()) {
-                case 1 -> d = update(d);
-                case 2 -> {
+                case 1:
+                    d = update(d);
+                    break;
+                case 2:
                     if (ui.askYesNo("Delete this disk")) {
                         DiskDB.deleteDisk(d.getId());
                         ui.info("Deleted.");
                         ui.pause();
                         back = true;
                     }
-                }
-                case 3 -> back = true;
-                default -> {}
+                    break;
+                case 3:
+                    back = true;
+                    break;
+                default:
+                    break;
             }
         }
     }
@@ -90,12 +112,22 @@ public class Manager {
         boolean used = d.getUsedState();
 
         switch (ui.updateDiscMenu()) {
-            case 1 -> name = ui.askString("New name");
-            case 2 -> price = ui.askInt("New price");
-            case 3 -> category = ui.askString("New category");
-            case 4 -> year = ui.askInt("New year");
-            case 5 -> used = ui.askYesNo("Used");
-            case 6 -> {
+            case 1:
+                name = ui.askString("New name");
+                break;
+            case 2:
+                price = ui.askInt("New price");
+                break;
+            case 3:
+                category = ui.askString("New category");
+                break;
+            case 4:
+                year = ui.askInt("New year");
+                break;
+            case 5:
+                used = ui.askYesNo("Used");
+                break;
+            case 6:
                 int newId = ui.askInt("New ID");
 
                 if (newId == id) {
@@ -111,10 +143,8 @@ public class Manager {
                 DiskDB.deleteDisk(id);
                 DiskDB.createDisk(newId, price, year, name, category, used);
                 return DiskDB.getDiskById(newId);
-            }
-            default -> {
+            default:
                 return d;
-            }
         }
 
         DiskDB.updateDisk(id, price, year, name, category, used);
@@ -131,8 +161,10 @@ public class Manager {
         }
 
         switch (choice) {
-            case 1 -> list = DiskDB.getDisksByName(ui.askString("Name"));
-            case 2 -> {
+            case 1:
+                list = DiskDB.getDisksByName(ui.askString("Name"));
+                break;
+            case 2:
                 int min = ui.askInt("Minimum price");
                 int max = ui.askInt("Maximum price");
 
@@ -142,14 +174,21 @@ public class Manager {
                 }
 
                 list = DiskDB.getDisksByPriceRange(min, max);
-            }
-            case 3 -> list = DiskDB.getDisksByCategory(ui.askString("Category"));
-            case 4 -> list = DiskDB.getDisksByYear(ui.askInt("Year"));
-            case 5 -> list = DiskDB.getDisksByUsedState(ui.askYesNo("Used"));
-            case 6 -> list = DiskDB.getAllDisks();
-            default -> {
+                break;
+            case 3:
+                list = DiskDB.getDisksByCategory(ui.askString("Category"));
+                break;
+            case 4:
+                list = DiskDB.getDisksByYear(ui.askInt("Year"));
+                break;
+            case 5:
+                list = DiskDB.getDisksByUsedState(ui.askYesNo("Used"));
+                break;
+            case 6:
+                list = DiskDB.getAllDisks();
+                break;
+            default:
                 return;
-            }
         }
 
         ui.title("Disk List");
