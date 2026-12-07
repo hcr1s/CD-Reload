@@ -8,10 +8,6 @@ public class UI {
         System.out.println("\n---- " + text + " ----" );
     }
 
-    public void pause() {
-        askString("Press Enter to continue");
-    } 
-
     public void error (String text) {
         System.out.println("Error: " + text);
     }

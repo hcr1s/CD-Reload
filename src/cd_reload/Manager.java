@@ -56,8 +56,7 @@ public class Manager {
         boolean used = ui.askYesNo("Used");
 
         DiskDB.createDisk(id, price, year, name, category, used);
-        
-        ui.pause();
+        ui.info("Disk added.");
     }
 
     private void search() {
@@ -67,7 +66,6 @@ public class Manager {
         DiskDB d = DiskDB.getDiskById(id);
         if (d == null) {
             ui.error("No disk with ID " + id + ".");
-            ui.pause();
             return;   
         }
 
@@ -83,7 +81,6 @@ public class Manager {
                     if (ui.askYesNo("Delete this disk")) {
                         DiskDB.deleteDisk(d.getId());
                         ui.info("Deleted.");
-                        ui.pause();
                         back = true;
                     }
                     break;
@@ -129,7 +126,6 @@ public class Manager {
 
                 if (DiskDB.getDiskById(newId) != null) {
                     ui.error("ID already exists.");
-                    ui.pause();
                     return d;
                 }
 
@@ -193,7 +189,6 @@ public class Manager {
             }
             ui.info("Total: " + list.size());
         }
-        ui.pause();
     }
 
     private void priceStatistics() {
@@ -229,8 +224,6 @@ public class Manager {
         } else {
             ui.showDisk(d);
         }
-
-        ui.pause();
     }
 
     private void average() {
@@ -241,7 +234,5 @@ public class Manager {
         } else {
             ui.info(String.format("%.2f", DiskDB.getAverageDiskPrice()) + " euro");
         }
-
-        ui.pause();
     }
 }
