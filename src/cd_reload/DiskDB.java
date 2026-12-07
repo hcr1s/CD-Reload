@@ -78,6 +78,66 @@ public class DiskDB {
         return new ArrayList<>(disks);
     }
     
+    public static ArrayList<DiskDB> getDisksByName(String name) {
+        ArrayList<DiskDB> list = new ArrayList<>();
+
+        for (DiskDB d : disks) {
+            if (d.name.toLowerCase().contains(name.toLowerCase())) {
+                list.add(d);
+            }
+        }
+
+        return list;
+    }
+
+    public static ArrayList<DiskDB> getDisksByPriceRange(int min, int max) {
+        ArrayList<DiskDB> list = new ArrayList<>();
+
+        for (DiskDB d : disks) {
+            if (d.price >= min && d.price <= max) {
+                list.add(d);
+            }
+        }
+
+        return list;
+    }
+
+    public static ArrayList<DiskDB> getDisksByCategory(String category) {
+        ArrayList<DiskDB> list = new ArrayList<>();
+
+        for (DiskDB d : disks) {
+            if (d.category.equalsIgnoreCase(category)) {
+                list.add(d);
+            }
+        }
+
+        return list;
+    }
+
+    public static ArrayList<DiskDB> getDisksByYear(int year) {
+        ArrayList<DiskDB> list = new ArrayList<>();
+
+        for (DiskDB d : disks) {
+            if (d.year == year) {
+                list.add(d);
+            }
+        }
+
+        return list;
+    }
+
+    public static ArrayList<DiskDB> getDisksByUsedState(boolean used) {
+        ArrayList<DiskDB> list = new ArrayList<>();
+
+        for (DiskDB d : disks) {
+            if (d.is_used == used) {
+                list.add(d);
+            }
+        }
+
+        return list;
+    }
+
     public static ArrayList<DiskDB> getDisksByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
         ArrayList<DiskDB> list = new ArrayList<>();
 
