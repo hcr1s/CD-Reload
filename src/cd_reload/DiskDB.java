@@ -137,20 +137,26 @@ public class DiskDB {
         return list;
     }
 
-    public static DiskDB getDiskByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
-        if (disks.isEmpty()) {
-            return null;
-        }
+    public static ArrayList<DiskDB> getDisksByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
+        ArrayList<DiskDB> list = new ArrayList<>();
 
-        DiskDB disk = disks.get(0);
+        if (!disks.isEmpty()) {
+            int price = disks.get(0).price;
 
-        for (DiskDB d : disks) {
-            if ((min && d.price < disk.price) || (!min && d.price > disk.price)) {
-                disk = d;
+            for (DiskDB d : disks) {
+                if ((min && d.price < price) || (!min && d.price > price)) {
+                    price = d.price;
+                }
+            }
+
+            for (DiskDB d : disks) {
+                if (d.price == price) {
+                    list.add(d);
+                }
             }
         }
 
-        return disk;
+        return list;
     }
 
     public static double getAverageDiskPrice() {
