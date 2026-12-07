@@ -2,7 +2,7 @@ package cd_reload;
 import java.util.Scanner;
 
 public class UI {
-    private final Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = new Scanner(System.in);
     
     public void title(String text) {
         System.out.println("\n---- " + text + " ----" );
@@ -13,7 +13,7 @@ public class UI {
     } 
 
     public void clear() {
-        // ansii escape code: clear screen and move curose to the top left
+        // ANSI escape code: clear screen and move cursor to the top left
         System.out.print("\033[H\033[2J"); 
         System.out.flush();
     }
@@ -30,18 +30,18 @@ public class UI {
         clear();
         title("Main Menu");
         
-        System.out.println("1. dataCapture");
+        System.out.println("1. Data Capture");
         System.out.println("2. Search");
-        System.out.println("3. Min");
-        System.out.println("4. Max");
-        System.out.println("5. Average");
+        System.out.println("3. Minimum Price");
+        System.out.println("4. Maximum Price");
+        System.out.println("5. Average Price");
         System.out.println("6. Exit");
 
         return readChoice(6);
     }
 
     public int discActionsMenu() {
-        title("Disc operations");
+        title("Disc Operations");
         
         System.out.println("1. Update");
         System.out.println("2. Delete");
@@ -57,7 +57,7 @@ public class UI {
         System.out.println("2. Price");
         System.out.println("3. Category");
         System.out.println("4. Year");
-        System.out.println("5. Is_used");
+        System.out.println("5. Used");
         System.out.println("6. ID");
         System.out.println("7. Back");
 
@@ -78,10 +78,6 @@ public class UI {
     private int readChoice(int max) {
         System.out.print("Choose a menu option: ");
 
-        if (!scanner.hasNextLine()) {
-            return 0;
-        }
-
         try {
             int choice = Integer.parseInt(
                 scanner.nextLine().trim()
@@ -90,6 +86,7 @@ public class UI {
             if (choice >= 1 && choice <= max) {
                 return choice;
             }
+            error("Choose a number between 1 and " + max + ".");
         } catch (NumberFormatException e) {
             System.out.println("Invalid input!");
         }
