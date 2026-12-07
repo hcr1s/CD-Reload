@@ -66,14 +66,12 @@ public class Manager {
         DiskDB d = DiskDB.getDiskById(id);
         if (d == null) {
             ui.error("No disk with ID " + id + ".");
-            ui.info("Total: 0");
             return;   
         }
 
         boolean back = false;
         while (!back) {
             ui.showDisk(d);
-            ui.info("Total: 1");
 
             switch (ui.discActionsMenu()) {
                 case 1:
