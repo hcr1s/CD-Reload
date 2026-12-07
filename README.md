@@ -20,7 +20,7 @@ It loads disks from a CSV file and lets you add, search, update and delete them,
 
 ## Usage
 
-**Requirements:** Java 17 or newer.
+**Requirements:** Java 8 (JDK 8 for development). The project is configured for NetBeans 8.2.
 
 Put `data.csv` in the same folder as the jar, then run:
 
@@ -44,9 +44,12 @@ Main menu:
 | 3 | Show the cheapest disk(s) |
 | 4 | Show the most expensive disk(s) |
 | 5 | Show the average price |
-| 6 | Exit |
+| 6 | List disks with filters |
+| 7 | Exit |
 
 ## Build
+
+Open the existing project in NetBeans 8.2 with JDK 8 first. NetBeans regenerates `build.xml`, `nbproject/build-impl.xml` and `nbproject/genfiles.properties` for the installed IDE version. Then use **Clean and Build** or run the following command:
 
 ```bash
 ant clean jar
