@@ -1,5 +1,6 @@
 package cd_reload;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class UI {
     private static final Scanner scanner = new Scanner(System.in);
@@ -35,9 +36,10 @@ public class UI {
         System.out.println("3. Minimum Price");
         System.out.println("4. Maximum Price");
         System.out.println("5. Average Price");
-        System.out.println("6. Exit");
+        System.out.println("6. List");
+        System.out.println("7. Exit");
 
-        return readChoice(6);
+        return readChoice(7);
     }
 
     public int discActionsMenu() {
@@ -62,6 +64,35 @@ public class UI {
         System.out.println("7. Back");
 
         return readChoice(7);
+    }
+
+    public int filterDiscMenu() {
+        title("Filter Disks");
+
+        System.out.println("1. Name");
+        System.out.println("2. Price Range");
+        System.out.println("3. Category");
+        System.out.println("4. Year");
+        System.out.println("5. Used");
+        System.out.println("6. All Disks");
+        System.out.println("7. Back");
+
+        return readChoice(7);
+    }
+
+    public void showDiskList(ArrayList<DiskDB> list) {
+        title("Disk List");
+
+        if (list.isEmpty()) {
+            error("No matching disks found.");
+        } else {
+            for (DiskDB d : list) {
+                System.out.println("ID: " + d.getId() + " | Name: " + d.getName()
+                        + " | Price: " + d.getPrice() + " euro | Category: " + d.getCategory()
+                        + " | Year: " + d.getYear() + " | Used: " + (d.getUsedState() ? "yes" : "no"));
+            }
+            info("Total: " + list.size());
+        }
     }
 
     public void showDisk(DiskDB d) {
