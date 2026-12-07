@@ -79,7 +79,6 @@ public class Manager {
 
         boolean back = false;
         while (!back) {
-            ui.clear();
             ui.showDisk(d);
 
             switch (ui.discActionsMenu()) {
@@ -152,7 +151,6 @@ public class Manager {
     }
 
     private void list() {
-        ui.clear();
         ArrayList<DiskDB> list;
 
         int choice = ui.filterDiscMenu();

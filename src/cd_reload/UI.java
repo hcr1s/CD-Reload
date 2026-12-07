@@ -12,12 +12,6 @@ public class UI {
         askString("Press Enter to continue");
     } 
 
-    public void clear() {
-        // ANSI escape code: clear screen and move cursor to the top left
-        System.out.print("\033[H\033[2J"); 
-        System.out.flush();
-    }
-
     public void error (String text) {
         System.out.println("Error: " + text);
     }
@@ -27,7 +21,6 @@ public class UI {
     }
     
     public int mainMenu() {
-        clear();
         title("Main Menu");
         
         System.out.println("1. Data Capture");
