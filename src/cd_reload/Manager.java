@@ -152,7 +152,16 @@ public class Manager {
             }
         }
 
-        ui.showDiskList(list);
+        ui.title("Disk List");
+
+        if (list.isEmpty()) {
+            ui.error("No matching disks found.");
+        } else {
+            for (DiskDB d : list) {
+                ui.showDisk(d);
+            }
+            ui.info("Total: " + list.size());
+        }
         ui.pause();
     }
 
@@ -160,7 +169,7 @@ public class Manager {
         ui.title(min ? "Cheapest" : "Most Expensive");
 
         for (DiskDB d : DiskDB.getDisksByExtremePrice(min)) {
-            ui.info("ID: " + d.getId() + " Price: " + d.getPrice() + " euro - " + d.getName());
+            ui.showDisk(d);
         }
 
         ui.pause();

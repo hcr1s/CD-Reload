@@ -1,6 +1,5 @@
 package cd_reload;
 import java.util.Scanner;
-import java.util.ArrayList;
 
 public class UI {
     private static final Scanner scanner = new Scanner(System.in);
@@ -80,31 +79,11 @@ public class UI {
         return readChoice(7);
     }
 
-    public void showDiskList(ArrayList<DiskDB> list) {
-        title("Disk List");
-
-        if (list.isEmpty()) {
-            error("No matching disks found.");
-        } else {
-            for (DiskDB d : list) {
-                System.out.println("ID: " + d.getId() + " | Name: " + d.getName()
-                        + " | Price: " + d.getPrice() + " euro | Category: " + d.getCategory()
-                        + " | Year: " + d.getYear() + " | Used: " + (d.getUsedState() ? "yes" : "no"));
-            }
-            info("Total: " + list.size());
-        }
-    }
-
     public void showDisk(DiskDB d) {
-        title("Disk " + d.getId());
-        
-        System.out.println("Name: " + d.getName());
-        System.out.println("Category: " + d.getCategory());
-        System.out.println("Price: " + d.getPrice());
-        System.out.println("Year: " + d.getYear());
-        System.out.println("Used: " + (d.getUsedState() ? "yes" : "no"));
+        System.out.println("ID: " + d.getId() + " | Name: " + d.getName()
+                + " | Price: " + d.getPrice() + " euro | Category: " + d.getCategory()
+                + " | Year: " + d.getYear() + " | Used: " + (d.getUsedState() ? "yes" : "no"));
     }
-
 
     private int readChoice(int max) {
         System.out.print("Choose a menu option: ");
