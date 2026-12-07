@@ -1,25 +1,29 @@
 package cd_reload;
 
+import java.util.NoSuchElementException;
+
 public class Manager {
     private final UI ui = new UI();
-    private final DiskDB db = new DiskDB();
-    private final IO io = new IO();
 
     public void run() {
-        io.loadDisks("data.csv");
+        IO.loadDisks("data.csv");
 
-        boolean running = true;
-        while (running) {
-            switch (ui.mainMenu()) {
-                case 1 -> capture();
-                case 2 -> search();
-                case 3 -> showExtreme(true);
-                case 4 -> showExtreme(false);
-                case 5 -> average();
-                case 6 -> running = false;
-                case 0 -> {}
-                default -> ui.error("Not implemented yet.");
+        try {
+            boolean running = true;
+            while (running) {
+                switch (ui.mainMenu()) {
+                    case 1 -> capture();
+                    case 2 -> search();
+                    case 3 -> showExtreme(true);
+                    case 4 -> showExtreme(false);
+                    case 5 -> average();
+                    case 6 -> running = false;
+                    case 0 -> {}
+                    default -> ui.error("Not implemented yet.");
+                }
             }
+        } catch (NoSuchElementException e) {
+            ui.info("Input closed. Exiting.");
         }
     }
 
@@ -27,8 +31,8 @@ public class Manager {
         ui.title("Data Capture");
 
         int id = ui.askInt("ID");
-        while (db.getDiskById(id) != null) {
-           ui.error("ID already exists.");
+        while (DiskDB.getDiskById(id) != null) {
+            ui.error("ID already exists.");
             id = ui.askInt("ID");
         }
         
@@ -38,7 +42,7 @@ public class Manager {
         int year = ui.askInt("Year");
         boolean used = ui.askYesNo("Used");
 
-        db.createDisk(id, price, year, name, category, used);
+        DiskDB.createDisk(id, price, year, name, category, used);
         
         ui.pause();
     }
@@ -47,7 +51,7 @@ public class Manager {
         ui.title("Search");
         int id = ui.askInt("ID");
 
-        DiskDB d = db.getDiskById(id);
+        DiskDB d = DiskDB.getDiskById(id);
         if (d == null) {
             ui.error("No disk with ID " + id + ".");
             ui.pause();
@@ -63,7 +67,7 @@ public class Manager {
                 case 1 -> d = update(d);
                 case 2 -> {
                     if (ui.askYesNo("Delete this disk")) {
-                        db.deleteDisk(d.getId());
+                        DiskDB.deleteDisk(d.getId());
                         ui.info("Deleted.");
                         ui.pause();
                         back = true;
@@ -75,7 +79,6 @@ public class Manager {
         }
     }
 
-    // TODO
     private DiskDB update(DiskDB d) {
         int id = d.getId();
         int price = d.getPrice();
@@ -97,44 +100,44 @@ public class Manager {
                     return d;
                 }
 
-                if (db.getDiskById(newId) != null) {
+                if (DiskDB.getDiskById(newId) != null) {
                     ui.error("ID already exists.");
                     ui.pause();
                     return d;
                 }
 
-                db.deleteDisk(id);
-                db.createDisk(newId, price, year, name, category, used);
-                return db.getDiskById(newId);
+                DiskDB.deleteDisk(id);
+                DiskDB.createDisk(newId, price, year, name, category, used);
+                return DiskDB.getDiskById(newId);
             }
             default -> {
                 return d;
             }
         }
 
-        db.updateDisk(id, price, year, name, category, used);
+        DiskDB.updateDisk(id, price, year, name, category, used);
         return d;
     }
 
     private void showExtreme(boolean min) {
-    ui.title(min ? "Cheapest" : "Most Expensive");
+        ui.title(min ? "Cheapest" : "Most Expensive");
 
-    for (DiskDB d : db.getDisksByExtremePrice(min)) {
-        ui.info("ID: " + d.getId() + " Price: " + d.getPrice() + " euro - " + d.getName());
+        for (DiskDB d : DiskDB.getDisksByExtremePrice(min)) {
+            ui.info("ID: " + d.getId() + " Price: " + d.getPrice() + " euro - " + d.getName());
+        }
+
+        ui.pause();
     }
 
-    ui.pause();
-}
+    private void average() {
+        ui.title("Average Price");
 
-private void average() {
-    ui.title("Average Price");
+        if (DiskDB.getAllDisks().isEmpty()) {
+            ui.error("No Disks are available");
+        } else {
+            ui.info(String.format("%.2f", DiskDB.getAverageDiskPrice()) + " euro");
+        }
 
-    if (db.getAllDisks().isEmpty()) {
-        ui.error("No Disks are available");
-    } else {
-        ui.info(String.format("%.2f", db.getDiskAvaragePrice()) + " euro");
+        ui.pause();
     }
-
-    ui.pause();
-}
 }
