@@ -41,8 +41,8 @@ Main menu:
 |--------|--------|
 | 1 | Add a new disk |
 | 2 | Search by ID, then update or delete it |
-| 3 | Show the cheapest disk(s) |
-| 4 | Show the most expensive disk(s) |
+| 3 | Show the cheapest disk |
+| 4 | Show the most expensive disk |
 | 5 | Show the average price |
 | 6 | List disks with filters |
 | 7 | Exit |

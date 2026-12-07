@@ -8,7 +8,6 @@ public class DiskDB {
     private boolean is_used;
 
     private static ArrayList<DiskDB> disks = new ArrayList<>();
-    private static UI ui = new UI();
 
     public int getId() { return id; }
     public int getPrice() { return price; }
@@ -138,30 +137,22 @@ public class DiskDB {
         return list;
     }
 
-    public static ArrayList<DiskDB> getDisksByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
-        ArrayList<DiskDB> list = new ArrayList<>();
-
-        if (!disks.isEmpty()) {
-            int price = disks.get(0).price;
-
-            for (DiskDB d : disks) {
-                if (min && d.price < price || !min && d.price > price) {
-                    price = d.price;
-                }
-            }
-
-            for (DiskDB d : disks) {
-                if (d.price == price) {
-                    list.add(d);
-                }
-            }
-        } else {
-            ui.error("No Disks are available");
+    public static DiskDB getDiskByExtremePrice(boolean min) { // Parameter: true for minimum price, false for maximum price.
+        if (disks.isEmpty()) {
+            return null;
         }
 
-        return list;
+        DiskDB disk = disks.get(0);
+
+        for (DiskDB d : disks) {
+            if ((min && d.price < disk.price) || (!min && d.price > disk.price)) {
+                disk = d;
+            }
+        }
+
+        return disk;
     }
-    
+
     public static double getAverageDiskPrice() {
         if (disks.isEmpty()) {
             return 0.0;

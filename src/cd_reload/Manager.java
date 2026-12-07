@@ -205,7 +205,11 @@ public class Manager {
     private void showExtreme(boolean min) {
         ui.title(min ? "Cheapest" : "Most Expensive");
 
-        for (DiskDB d : DiskDB.getDisksByExtremePrice(min)) {
+        DiskDB d = DiskDB.getDiskByExtremePrice(min);
+
+        if (d == null) {
+            ui.error("No Disks are available");
+        } else {
             ui.showDisk(d);
         }
 
