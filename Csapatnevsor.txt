@@ -1,0 +1,9 @@
+Cégnév: CD Reload
+
+Cégprofil:
+A CD Reload új és használt videojáték-lemezek kereskedelmével foglalkozik. A cég saját adatbáziskezelő programot használ a lemezek nyilvántartására, keresésére, szűrésére és adatainak módosítására.
+
+Csapatnévsor:
+Banó Krisztián
+Kubik Máté Levente
+Faragó Máté
