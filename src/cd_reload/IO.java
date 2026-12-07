@@ -21,8 +21,16 @@ public class IO {
 
                 DiskDB.createDisk(id, (int) price, year, name, category, is_used);
             }
+
+            if (reader.ioException() == null) {
+                ui.info("File loaded successfully: " + fileName);
+            } else {
+                ui.error("Failed to load file: " + fileName);
+            }
         } catch (FileNotFoundException e) {
             ui.error("File not found: " + fileName);
+        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+            ui.error("Invalid data in file: " + fileName);
         }
     }
 }
